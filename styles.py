@@ -92,6 +92,30 @@ QComboBox::down-arrow {
     margin-right: 10px;
 }
 
+QComboBox QAbstractItemView {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    selection-background-color: #4CAF50;
+    selection-color: white;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 8px 15px;
+    min-height: 25px;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #4CAF50;
+    color: white;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
 /* 列表和表格样式 */
 QListWidget, QTableWidget {
     border: 1px solid #e0e0e0;

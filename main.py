@@ -39,9 +39,42 @@ from styles import get_stylesheet
 
 import matplotlib
 matplotlib.use('Qt5Agg')
+
+from matplotlib import font_manager
+import matplotlib.pyplot as plt
+
+def setup_matplotlib_chinese():
+    font_names = [
+        'Microsoft YaHei',
+        'SimHei',
+        'SimSun',
+        'NSimSun',
+        'FangSong',
+        'KaiTi',
+        'MingLiU',
+        'PMingLiU',
+        'Arial Unicode MS',
+    ]
+    
+    font_path = None
+    for name in font_names:
+        try:
+            font_prop = font_manager.FontProperties(family=name)
+            if font_prop.get_name():
+                font_path = font_manager.findfont(font_prop)
+                break
+        except:
+            continue
+    
+    if font_path:
+        plt.rcParams['font.family'] = font_prop.get_name()
+        plt.rcParams['font.sans-serif'] = [font_prop.get_name()] + plt.rcParams['font.sans-serif']
+        plt.rcParams['axes.unicode_minus'] = False
+
+setup_matplotlib_chinese()
+
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-import matplotlib.pyplot as plt
 
 
 class TaskDialog(QDialog):
