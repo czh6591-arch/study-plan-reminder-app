@@ -1,4 +1,24 @@
 import sys
+import os
+
+def setup_qt_plugins():
+    for path in sys.path:
+        possible_paths = [
+            os.path.join(path, 'PyQt5', 'Qt5', 'plugins'),
+            os.path.join(path, 'PyQt5', 'Qt', 'plugins'),
+            os.path.join(path, 'PyQt5', 'plugins'),
+        ]
+        
+        for plugin_path in possible_paths:
+            platforms_path = os.path.join(plugin_path, 'platforms')
+            if os.path.exists(platforms_path):
+                os.environ['QT_QPA_PLATFORM_PLUGIN_PATH'] = plugin_path
+                return True
+    
+    return False
+
+setup_qt_plugins()
+
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 from PyQt5.QtWidgets import (
